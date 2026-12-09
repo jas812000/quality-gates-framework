@@ -19,6 +19,10 @@ The scanner status contract must distinguish execution errors from findings and 
 
 `quality/project.json` is optional for the local supported Maven discovery path; creating it is not a prerequisite for running the framework's Python regression tests. Optional source overrides and narrowly justified JDBC exceptions are documented in [PORTABILITY.md](../PORTABILITY.md). Do not put secrets in configuration.
 
+## Semgrep and Pylint enforcement
+
+Both scanners block CI on normalized medium, high and critical findings. Semgrep WARNING and Pylint warning messages normalize to medium; low and informational findings do not violate these severity thresholds. Local checks remain advisory. GitHub branch protection is required to turn failed CI checks into merge restrictions.
+
 ## Regression tests
 
 From the standalone framework repository root:
