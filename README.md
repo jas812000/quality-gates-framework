@@ -23,6 +23,13 @@ Python 3.11 is recommended for the pinned scanner dependencies. A POSIX shell is
 
 TruffleHog prefers a native executable and can fall back to Docker with Linux-container support. Arbitrary host-project layouts have not been certified. Reports default to `~/Downloads/quality-gates-reports/`; archives contain normalized scanner results, consolidated reports and available diagnostics, not raw secret scanner output. Local findings are advisory; execution errors return exit code 2.
 
+Semgrep and Pylint findings at normalized medium severity or above fail the CI
+quality gate, including native warning messages. Low and informational
+findings remain non-blocking under these severity rules; scanner execution
+failures remain subject to the existing fail-closed policy. Local checks
+remain advisory. GitHub required checks and branch protection must be
+configured to make failed CI checks prevent merges.
+
 ## Optional configuration
 
 For ordinary supported Maven layouts, **do not create a configuration file just to get started**. For deliberate overrides, copy `quality/project.example.json` to `quality/project.json` and edit it. The example contains no project-specific path assumptions. Keep credentials out of configuration. Configuration and security-exception details are in [PORTABILITY.md](quality/PORTABILITY.md).
